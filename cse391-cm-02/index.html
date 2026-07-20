@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusMart — Form & Media (Buoi 2)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            background-color: #34495e;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: #2c3e50;
+            color: #f39c12;
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #f39c12;
+            padding-bottom: 12px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        #categories p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        caption {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c3e50;
+            padding: 15px 0;
+            text-align: left;
+            caption-side: top;
+        }
+
+        table thead {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+        }
+
+        table th {
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table img {
+            margin-right: 10px;
+            border-radius: 4px;
+            vertical-align: middle;
+        }
+
+        [data-testid="cm-inventory-total"] {
+            background: linear-gradient(135deg, #ecf0f1 0%, #d5dbdb 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #27ae60;
+            margin-top: 20px;
+        }
+
+        [data-testid="cm-inventory-total"] p {
+            margin: 10px 0;
+            font-size: 16px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        footer h2 {
+            color: white;
+            border-bottom-color: #f39c12;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            nav a {
+                display: block;
+                margin: 8px 0;
+                padding: 10px;
+            }
+
+            main {
+                padding: 0 15px;
+                margin: 20px auto;
+            }
+
+            section {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            table th, table td {
+                padding: 10px 8px;
+            }
+
+            table img {
+                width: 35px !important;
+                height: 35px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header data-testid="cm-brand">
+        <h1>CampusMart - Catalog (Buoi 1)</h1>
+    </header>
+
+    <nav data-testid="cm-nav" aria-label="Menu chinh">
+        <a href="#categories">Trang chủ</a>
+        <a href="#products">Sản phẩm</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#subscribe">Dang ky</a>
+    </nav>
+
+    <main>
+        <!-- Categories Section -->
+        <section id="categories">
+            <h2>Danh mục</h2>
+            <p>Bàn phím | Chuột | Màn hình</p>
+        </section>
+
+        <!-- Product Table -->
+        <section id="products">
+            <h2>Bảng sản phẩm</h2>
+            <table data-testid="cm-product-table">
+                <caption>Danh sach san pham CORE</caption>
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Tên</th>
+                        <th>Danh mục</th>
+                        <th>Giá</th>
+                        <th>Qty</th>
+                        <th>Anh</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-sku="KB-01">
+                        <td>KB-01</td>
+                        <td>
+        
+                            Keychron K2
+                        </td>
+                        <td>Bàn phím</td>
+                        <td>1890000</td>
+                        <td>3</td>
+                        <td>
+                            <figure style="margin: 0; text-align: center;">
+                                <img src="https://placehold.co/120x80" alt="Ban phim Keychron K2" width="120" height="80" style="border-radius: 4px;">
+                                <figcaption style="font-size: 12px; margin-top: 5px; color: #555;">KB-01</figcaption>
+                            </figure>
+                        </td>
+                    </tr>
+                    <tr data-sku="KB-02">
+                        <td>KB-02</td>
+                        <td>Akko 3087</td>
+                        <td>Bàn phím</td>
+                        <td>1290000</td>
+                        <td>5</td>
+                        <td>
+                            <figure style="margin: 0; text-align: center;">
+                                <img src="https://placehold.co/120x80" alt="Ban phim Akko 3087" width="120" height="80" style="border-radius: 4px;">
+                                <figcaption style="font-size: 12px; margin-top: 5px; color: #555;">KB-02</figcaption>
+                            </figure>
+                        </td>
+                    </tr>
+                    <tr data-sku="MS-01">
+                        <td>MS-01</td>
+                        <td>Logitech M331</td>
+                        <td>Chuột</td>
+                        <td>290000</td>
+                        <td>10</td>
+                        <td>
+                            <figure style="margin: 0; text-align: center;">
+                                <img src="https://placehold.co/120x80" alt="Chuot Logitech M331" width="120" height="80" style="border-radius: 4px;">
+                                <figcaption style="font-size: 12px; margin-top: 5px; color: #555;">MS-01</figcaption>
+                            </figure>
+                        </td>
+                    </tr>
+                    <tr data-sku="MS-02">
+                        <td>MS-02</td>
+                        <td>Razer Viper</td>
+                        <td>Chuột</td>
+                        <td>990000</td>
+                        <td>4</td>
+                        <td>
+                            <figure style="margin: 0; text-align: center;">
+                                <img src="https://placehold.co/120x80" alt="Chuot Razer Viper" width="120" height="80" style="border-radius: 4px;">
+                                <figcaption style="font-size: 12px; margin-top: 5px; color: #555;">MS-02</figcaption>
+                            </figure>
+                        </td>
+                    </tr>
+                    <tr data-sku="KB-03">
+                        <td>KB-03</td>
+                        <td>Leopold FC660M</td>
+                        <td>Bàn phím</td>
+                        <td>2750000</td>
+                        <td>2</td>
+                        <td>
+                            <figure style="margin: 0; text-align: center;">
+                                <img src="https://placehold.co/120x80" alt="Ban phim Leopold FC660M" width="120" height="80" style="border-radius: 4px;">
+                                <figcaption style="font-size: 12px; margin-top: 5px; color: #555;">KB-03</figcaption>
+                            </figure>
+                        </td>
+                    </tr>
+                    <tr data-sku="MS-03">
+                        <td>MS-03</td>
+                        <td>Xiaomi Silent</td>
+                        <td>Chuột</td>
+                        <td>250000</td>
+                        <td>8</td>
+                        <td>
+                            <figure style="margin: 0; text-align: center;">
+                                <img src="https://placehold.co/120x80" alt="Chuot Xiaomi Silent" width="120" height="80" style="border-radius: 4px;">
+                                <figcaption style="font-size: 12px; margin-top: 5px; color: #555;">MS-03</figcaption>
+                            </figure>
+                        </td>
+                    </tr>
+                    <tr data-sku="MN-01">
+                        <td>MN-01</td>
+                        <td>Dell 24 inch</td>
+                        <td>Màn hình</td>
+                        <td>3200000</td>
+                        <td>2</td>
+                        <td>
+                            <figure style="margin: 0; text-align: center;">
+                                <img src="https://placehold.co/120x80" alt="Man hinh Dell 24 inch" width="120" height="80" style="border-radius: 4px;">
+                                <figcaption style="font-size: 12px; margin-top: 5px; color: #555;">MN-01</figcaption>
+                            </figure>
+                        </td>
+                    </tr>
+                    <tr data-sku="MN-02">
+                        <td>MN-02</td>
+                        <td>LG UltraFine</td>
+                        <td>Màn hình</td>
+                        <td>8500000</td>
+                        <td>1</td>
+                        <td>
+                            <figure style="margin: 0; text-align: center;">
+                                <img src="https://placehold.co/120x80" alt="Man hinh LG UltraFine" width="120" height="80" style="border-radius: 4px;">
+                                <figcaption style="font-size: 12px; margin-top: 5px; color: #555;">MN-02</figcaption>
+                            </figure>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div data-testid="cm-inventory-total">
+                <p><strong>Tong gia tri kho = 41380000</strong></p>
+                <p><strong>So san pham = 8</strong></p>
+            </div>
+        </section>
+
+        <!-- Subscribe Section -->
+        <section id="subscribe">
+            <h2>Dăng ký thông tin</h2>
+            <form data-testid="cm-subscribe-form">
+                <fieldset>
+                    <legend>Dang ky nhan tin</legend>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label for="name">Ho ten</label>
+                        <input type="text" id="name" name="name" required minlength="2" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label for="category_id">Danh muc quan tam</label>
+                        <select id="category_id" name="category_id" required style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="">-- Chon danh muc --</option>
+                            <option value="1">Ban phim</option>
+                            <option value="2">Chuot</option>
+                            <option value="3">Man hinh</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" style="background-color: #27ae60; color: white; padding: 12px 30px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 16px;">Dang ky</button>
+                </fieldset>
+            </form>
+        </section>
+
+
+    </main>
+
+    <footer id="about">
+        <h2>Giới thiệu</h2>
+        <form style="max-width: 600px; margin: 20px auto; background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 8px;">
+            <div style="margin-bottom: 20px;">
+                <label for="contact-name" style="color: white; display: block; margin-bottom: 8px; font-weight: 600;">Ho ten</label>
+                <input type="text" id="contact-name" name="name" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label for="contact-content" style="color: white; display: block; margin-bottom: 8px; font-weight: 600;">Noi dung</label>
+                <textarea id="contact-content" name="content" rows="4" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: Arial, sans-serif;"></textarea>
+            </div>
+            
+            <button type="submit" style="background-color: #f39c12; color: white; padding: 12px 30px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 16px; transition: background-color 0.3s;">Gui</button>
+        </form>
+        <p style="margin-top: 20px;">&copy; 2025 CampusMart. All rights reserved.</p>
+    </footer>
+
+    <script>
+    </script>
+    <!-- CM_EXPECT product_count=8 category_count=3 inventory_value=41380000 -->
+
+</body>
+</html>
+<!-- CM_EXPECT product_count=8 category_count=3 inventory_value=41380000 form_count=2 figure_count=8 -->
